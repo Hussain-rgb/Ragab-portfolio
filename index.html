@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mohamed Ragab | Elite Real Estate Advisory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=El+Messiri:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0A192F;
+            --secondary-dark: #112240;
+            --accent-gold: #D4AF37;
+            --accent-gold-light: #F4E4A6;
+            --accent-teal: #2EC4B6;
+            --accent-blue: #2A5C8B;
+            --light-bg: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #2C2C2C;
+            --text-light: #6C757D;
+            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.3s ease;
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 15px 50px rgba(0, 0, 0, 0.12);
+            --shadow-hard: 0 25px 60px rgba(0, 0, 0, 0.2);
+            --border-radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .ar {
+            font-family: 'El Messiri', sans-serif;
+            direction: rtl;
+        }
+        
+        .en {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition-smooth);
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-gold {
+            color: var(--accent-gold);
+            margin-left: 5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 40px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition-fast);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+            transition: var(--transition-fast);
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            display: flex;
+            background-color: var(--white);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .lang-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            color: var(--text-light);
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            color: var(--white);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.95) 0%, rgba(17, 34, 64, 0.95) 100%);
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(46, 196, 182, 0.1) 0%, transparent 50%),
+                url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        .hero-content {
+            width: 100%;
+            color: var(--white);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s forwards 0.3s;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.6s;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 60px;
+            margin-top: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.9s;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .stat-item p {
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hard);
+            transition: var(--transition-smooth);
+            height: 500px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            position: relative;
+        }
+        
+        .about-content h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+        }
+        
+        .about-text p {
+            margin-bottom: 25px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .philosophy-box {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .philosophy-box:before {
+            content: '"';
+            position: absolute;
+            top: -40px;
+            right: 30px;
+            font-size: 12rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+        
+        .philosophy-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: var(--light-bg);
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .section-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+        }
+        
+        .section-header p {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .service-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+            z-index: 2;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-hard);
+        }
+        
+        .service-number {
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.1);
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            line-height: 1;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+        
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+        
+        .service-link {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+        
+        .service-link i {
+            margin-left: 10px;
+            transition: var(--transition-fast);
+        }
+        
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Market Focus */
+        .market-focus {
+            background-color: var(--white);
+            padding: 80px 0;
+        }
+        
+        .market-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .market-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .market-tag {
+            background-color: var(--light-bg);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-fast);
+            border: 2px solid transparent;
+        }
+        
+        .market-tag:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        
+        .market-tag.active {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            color: var(--white);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+        
+        .contact-info p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-methods {
+            margin-top: 50px;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            transition: var(--transition-fast);
+        }
+        
+        .contact-method:hover .contact-icon {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .contact-details h4 {
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+        
+        .contact-details a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            font-size: 1.1rem;
+        }
+        
+        .contact-details a:hover {
+            color: var(--accent-gold);
+        }
+        
+        .contact-form {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 50px;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 18px 20px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            border-radius: 10px;
+            transition: var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        /* Style for select dropdown options */
+        select.form-control option {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 10px;
+        }
+        
+        /* Change dropdown arrow color */
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D4AF37'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 24px;
+            padding-right: 50px;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            color: var(--white);
+            border: none;
+            padding: 20px 40px;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            width: 100%;
+            border-radius: 10px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .submit-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-gold) 100%);
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+        
+        .submit-btn:hover:before {
+            left: 0;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--white);
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+        }
+        
+        .footer-col p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            font-size: 15px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        .floating-element-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .floating-element-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 20%;
+            right: 10%;
+            animation: float 12s infinite ease-in-out reverse;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.8rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .about-container,
+            .market-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .hero-stats {
+                gap: 40px;
+            }
+            
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition-smooth);
+                z-index: 1000;
+                box-shadow: var(--shadow-hard);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 30px 0;
+            }
+            
+            .nav-links a {
+                font-size: 18px;
+                color: var(--text-dark);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                min-height: 700px;
+            }
+            
+            .language-toggle {
+                top: 20px;
+                right: 20px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .section-header h2 {
+                font-size: 2.8rem;
+            }
+            
+            .about-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 30px;
+                margin-top: 50px;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .floating-element {
+                display: none;
+            }
+            
+            .service-card {
+                padding: 40px 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.3rem;
+            }
+            
+            .about-content h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                width: 95%;
+            }
+            
+            .service-card {
+                padding: 30px 20px;
+            }
+            
+            .language-toggle {
+                top: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="en">
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ar">AR</button>
+    </div>
+    
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">MR<span class="logo-gold">.</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a href="#about" data-en="About" data-ar="عني">About</a></li>
+                <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+                <li><a href="#market" data-en="Market" data-ar="السوق">Market</a></li>
+                <li><a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="floating-element floating-element-1"></div>
+        <div class="floating-element floating-element-2"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span data-en="Strategic Real Estate" data-ar="استشارات عقارية استراتيجية">Strategic Real Estate</span><br>
+                    <span data-en="Advisory & Investment" data-ar="واستثمار">Advisory & Investment</span>
+                </h1>
+                <p class="hero-subtitle" data-en="Mohamed Ragab specializes in premium Egyptian real estate, with a consultative approach focused on New Cairo and emerging investment zones. We prioritize your long-term vision over short-term transactions." data-ar="محمد رجب متخصص في العقارات المصرية المتميزة، مع نهج استشاري يركز على القاهرة الجديدة ومناطق الاستثمار الناشئة. نعطي الأولوية لرؤيتك طويلة المدى على المعاملات قصيرة الأجل.">
+                    Mohamed Ragab specializes in premium Egyptian real estate, with a consultative approach focused on New Cairo and emerging investment zones. We prioritize your long-term vision over short-term transactions.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p data-en="Years Experience" data-ar="سنة خبرة">Years Experience</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p data-en="Clients Served" data-ar="عميل">Clients Served</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p data-en="Client Satisfaction" data-ar="رضا العملاء">Client Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80" alt="Real Estate Advisor with clients">
+                </div>
+                
+                <div class="about-content">
+                    <h2 data-en="About Mohamed Ragab" data-ar="عن محمد رجب">About Mohamed Ragab</h2>
+                    
+                    <div class="about-text">
+                        <p data-en="Mohamed Ragab is a real estate consultant and investment advisor specializing in the Egyptian market. He combines on-ground market experience with a clear understanding of investment logic, exit strategies, and long-term value creation." data-ar="محمد رجب هو مستشار عقاري واستثماري متخصص في السوق المصري. يجمع بين خبرة السوق الميدانية وفهم واضح لمنطق الاستثمار واستراتيجيات الخروج وخلق القيمة على المدى الطويل.">
+                            Mohamed Ragab is a real estate consultant and investment advisor specializing in the Egyptian market. He combines on-ground market experience with a clear understanding of investment logic, exit strategies, and long-term value creation.
+                        </p>
+                        
+                        <p data-en="His mission is to provide data-driven, transparent advice that aligns with each client's unique goals—whether they're looking for a dream home or building a profitable real estate portfolio." data-ar="مهمته هي تقديم مشورة مدفوعة بالبيانات وشفافة تتماشى مع أهداف كل عميل الفريدة - سواء كان يبحث عن منزل الأحلام أو بناء محفظة عقارية مربحة.">
+                            His mission is to provide data-driven, transparent advice that aligns with each client's unique goals—whether they're looking for a dream home or building a profitable real estate portfolio.
+                        </p>
+                    </div>
+                    
+                    <div class="philosophy-box">
+                        <h3 data-en="Core Philosophy" data-ar="الفلسفة الأساسية">Core Philosophy</h3>
+                        <p data-en="Trust Before Deals - Real estate success starts with clarity, honesty, and alignment with the client's real goals, whether residential or investment-driven." data-ar="الثقة قبل الصفقات - يبدأ النجاح العقاري بالوضوح والصدق والمواءمة مع أهداف العميل الحقيقية، سواء كانت سكنية أو مدفوعة بالاستثمار.">
+                            Trust Before Deals - Real estate success starts with clarity, honesty, and alignment with the client's real goals, whether residential or investment-driven.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-en="Elite Advisory Services" data-ar="خدمات استشارية متميزة">Elite Advisory Services</h2>
+                <p data-en="Comprehensive real estate solutions structured around your financial goals and lifestyle aspirations" data-ar="حلول عقارية شاملة مبنية حول أهدافك المالية وتطلعات نمط حياتك">
+                    Comprehensive real estate solutions structured around your financial goals and lifestyle aspirations
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 data-en="Residential Consulting" data-ar="الاستشارات السكنية">Residential Consulting</h3>
+                    <p data-en="Helping clients choose the right home based on lifestyle, budget, and future value—not marketing hype." data-ar="مساعدة العملاء على اختيار المنزل المناسب بناءً على نمط الحياة والميزانية والقيمة المستقبلية - وليس الضجة التسويقية.">
+                        Helping clients choose the right home based on lifestyle, budget, and future value—not marketing hype.
+                    </p>
+                    <a href="#contact" class="service-link" data-en="Learn More →" data-ar="تعرف أكثر →">Learn More →</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-en="Investment Advisory" data-ar="الاستشارات الاستثمارية">Investment Advisory</h3>
+                    <p data-en="Structuring smart real estate investments with clear entry points, payment plans, and exit scenarios." data-ar="هيكلة استثمارات عقارية ذكية مع نقاط دخول واضحة وخطط سداد وسيناريوهات خروج.">
+                        Structuring smart real estate investments with clear entry points, payment plans, and exit scenarios.
+                    </p>
+                    <a href="#contact" class="service-link" data-en="Learn More →" data-ar="تعرف أكثر →">Learn More →</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 data-en="Commercial Assets" data-ar="الأصول التجارية">Commercial Assets</h3>
+                    <p data-en="Guidance on office, clinic, and commercial unit investments with detailed ROI analysis and market timing." data-ar="توجيهات حول استثمارات المكاتب والعيادات والوحدات التجارية مع تحليل مفصل لعائد الاستثمار وتوقيت السوق.">
+                        Guidance on office, clinic, and commercial unit investments with detailed ROI analysis and market timing.
+                    </p>
+                    <a href="#contact" class="service-link" data-en="Learn More →" data-ar="تعرف أكثر →">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Focus -->
+    <section class="market-focus" id="market">
+        <div class="container">
+            <div class="market-container">
+                <div>
+                    <h2 data-en="Market Focus & Expertise" data-ar="التركيز على السوق والخبرة">Market Focus & Expertise</h2>
+                    <div style="background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal)); margin: 20px 0 40px; height: 2px; width: 80px;"></div>
+                    
+                    <p data-en="With deep expertise in Egypt's premium real estate markets, Mohamed provides strategic insights into the most promising investment opportunities." data-ar="مع خبرة عميقة في أسواق العقارات المتميزة في مصر، يقدم محمد رؤى استراتيجية لأفضل فرص الاستثمار الواعدة.">
+                        With deep expertise in Egypt's premium real estate markets, Mohamed provides strategic insights into the most promising investment opportunities.
+                    </p>
+                    
+                    <div class="market-tags">
+                        <div class="market-tag active" data-en="New Cairo" data-ar="القاهرة الجديدة">New Cairo</div>
+                        <div class="market-tag" data-en="Emerging Zones" data-ar="المناطق الناشئة">Emerging Zones</div>
+                        <div class="market-tag" data-en="Compound Living" data-ar="المجمعات السكنية">Compound Living</div>
+                        <div class="market-tag" data-en="Premium Projects" data-ar="المشاريع المتميزة">Premium Projects</div>
+                        <div class="market-tag" data-en="Commercial Assets" data-ar="الأصول التجارية">Commercial Assets</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 data-en="Professional Approach" data-ar="النهج المهني">Professional Approach</h3>
+                    <ul style="list-style: none; margin-top: 30px;">
+                        <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 15px; font-size: 1.2rem; margin-top: 5px;"></i>
+                            <span data-en="Data-driven recommendations and market analysis" data-ar="توصيات تعتمد على البيانات وتحليل السوق">Data-driven recommendations and market analysis</span>
+                        </li>
+                        <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 15px; font-size: 1.2rem; margin-top: 5px;"></i>
+                            <span data-en="Transparent comparison between opportunities" data-ar="مقارنة شفافة بين الفرص">Transparent comparison between opportunities</span>
+                        </li>
+                        <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 15px; font-size: 1.2rem; margin-top: 5px;"></i>
+                            <span data-en="Long-term client relationships" data-ar="علاقات طويلة الأمد مع العملاء">Long-term client relationships</span>
+                        </li>
+                        <li style="margin-bottom: 20px; display: flex; align-items: flex-start;">
+                            <i class="fas fa-check-circle" style="color: var(--accent-gold); margin-right: 15px; font-size: 1.2rem; margin-top: 5px;"></i>
+                            <span data-en="No-pressure consulting mindset" data-ar="عقلية استشارية خالية من الضغط">No-pressure consulting mindset</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 data-en="Begin Your Strategic Journey" data-ar="ابدأ رحلتك الاستراتيجية">Begin Your Strategic Journey</h2>
+                    <p data-en="Direct access to personalized advisory services. Schedule a consultation to discuss your real estate objectives in detail." data-ar="وصول مباشر إلى خدمات استشارية مخصصة. حدد موعدًا للاستشارة لمناقشة أهدافك العقارية بالتفصيل.">
+                        Direct access to personalized advisory services. Schedule a consultation to discuss your real estate objectives in detail.
+                    </p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4 data-en="WhatsApp" data-ar="واتساب">WhatsApp</h4>
+                                <a href="https://wa.me/message/NSRVR2UCBZUKK1" target="_blank">+20 11 11144241</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4 data-en="Phone" data-ar="هاتف">Phone</h4>
+                                <a href="tel:+201111144241">+20 11 11144241</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4 data-en="Instagram" data-ar="إنستجرام">Instagram</h4>
+                                <a href="https://www.instagram.com/mohamedragabrealestate?igsh=MXc5YmtpbWdjcXBobw==" target="_blank">@mohamedragabrealestate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 data-en="Request Consultation" data-ar="طلب استشارة">Request Consultation</h3>
+                    <div style="background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal)); margin: 20px 0 30px; height: 2px; width: 80px;"></div>
+                    
+                    <form id="consultationForm">
+                        <div class="form-group">
+                            <label for="name" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="" data-en-placeholder="Enter your full name" data-ar-placeholder="أدخل اسمك الكامل">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required placeholder="" data-en-placeholder="Enter your phone number" data-ar-placeholder="أدخل رقم هاتفك">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service" data-en="Service Interest" data-ar="الخدمة المطلوبة">Service Interest</label>
+                            <select id="service" class="form-control" required>
+                                <option value="" disabled selected data-en="Select a service" data-ar="اختر الخدمة">Select a service</option>
+                                <option value="residential" data-en="Residential Consulting" data-ar="الاستشارات السكنية">Residential Consulting</option>
+                                <option value="investment" data-en="Investment Advisory" data-ar="الاستشارات الاستثمارية">Investment Advisory</option>
+                                <option value="commercial" data-en="Commercial/Administrative" data-ar="تجاري/إداري">Commercial/Administrative</option>
+                                <option value="portfolio" data-en="Portfolio Review" data-ar="مراجعة المحفظة">Portfolio Review</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" data-en="Your Message" data-ar="رسالتك">Your Message</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="" data-en-placeholder="Briefly describe your real estate objectives..." data-ar-placeholder="صف بإيجاز أهدافك العقارية..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" data-en="Schedule Consultation" data-ar="جدولة استشارة">Schedule Consultation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 data-en="Mohamed Ragab" data-ar="محمد رجب">Mohamed Ragab</h3>
+                    <p data-en="Real Estate Consultant & Investment Advisor specializing in Egypt's premium market with a strategic, consultative approach." data-ar="مستشار عقاري واستثماري متخصص في السوق المصري المتميز مع نهج استراتيجي واستشاري.">
+                        Real Estate Consultant & Investment Advisor specializing in Egypt's premium market with a strategic, consultative approach.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/mohamedragabrealestate?igsh=MXc5YmtpbWdjcXBobw==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/message/NSRVR2UCBZUKK1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="tel:+201111144241"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 data-en="Services" data-ar="الخدمات">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services" data-en="Residential Consulting" data-ar="الاستشارات السكنية">Residential Consulting</a></li>
+                        <li><a href="#services" data-en="Investment Advisory" data-ar="الاستشارات الاستثمارية">Investment Advisory</a></li>
+                        <li><a href="#services" data-en="Commercial Assets" data-ar="الأصول التجارية">Commercial Assets</a></li>
+                        <li><a href="#services" data-en="Portfolio Strategy" data-ar="استراتيجية المحفظة">Portfolio Strategy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                        <li><a href="#about" data-en="About" data-ar="عني">About</a></li>
+                        <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+                        <li><a href="#contact" data-en="Contact" data-ar="اتصل بي">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 data-en="Contact Info" data-ar="معلومات الاتصال">Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+201111144241">+20 11 11144241</a></li>
+                        <li><a href="https://wa.me/message/NSRVR2UCBZUKK1" target="_blank" data-en="WhatsApp Direct" data-ar="واتساب مباشر">WhatsApp Direct</a></li>
+                        <li><a href="mailto:info@mohamedragab.com" data-en="Email" data-ar="البريد الإلكتروني">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p data-en="© 2023 Mohamed Ragab Real Estate Advisory. All Rights Reserved. | Trust Before Deals" data-ar="© 2023 محمد رجب للاستشارات العقارية. جميع الحقوق محفوظة. | الثقة قبل الصفقات">
+                    © 2023 Mohamed Ragab Real Estate Advisory. All Rights Reserved. | Trust Before Deals
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const body = document.body;
+        
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                langButtons.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Set body language class
+                const lang = btn.getAttribute('data-lang');
+                body.className = lang;
+                
+                // Update all elements with data attributes
+                document.querySelectorAll('[data-en]').forEach(el => {
+                    if (lang === 'en') {
+                        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                            el.placeholder = el.getAttribute('data-en-placeholder') || '';
+                        } else if (el.tagName === 'OPTION') {
+                            // Don't change option text if it's selected
+                            if (el.selected) {
+                                el.textContent = el.getAttribute('data-en');
+                            }
+                        } else {
+                            el.textContent = el.getAttribute('data-en');
+                        }
+                    } else {
+                        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                            el.placeholder = el.getAttribute('data-ar-placeholder') || '';
+                        } else if (el.tagName === 'OPTION') {
+                            // Don't change option text if it's selected
+                            if (el.selected) {
+                                el.textContent = el.getAttribute('data-ar');
+                            }
+                        } else {
+                            el.textContent = el.getAttribute('data-ar');
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Form Submission
+        document.getElementById('consultationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+            
+            // In a real implementation, you would send this to a server
+            // For demo, we'll show a success message
+            const lang = body.classList.contains('ar') ? 'ar' : 'en';
+            const serviceText = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+            
+            const message = lang === 'en' 
+                ? `Thank you, ${formData.name}! Your consultation request for ${serviceText} has been received. Mohamed will contact you within 24 hours at ${formData.phone}.`
+                : `شكرًا ${formData.name}! تم استلام طلب الاستشارة الخاص بك لـ ${serviceText}. سيتصل بك محمد خلال 24 ساعة على ${formData.phone}.`;
+            
+            // Create a custom styled alert
+            const alertDiv = document.createElement('div');
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '50%';
+            alertDiv.style.left = '50%';
+            alertDiv.style.transform = 'translate(-50%, -50%)';
+            alertDiv.style.background = 'linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-teal) 100%)';
+            alertDiv.style.color = 'white';
+            alertDiv.style.padding = '40px';
+            alertDiv.style.borderRadius = 'var(--border-radius)';
+            alertDiv.style.zIndex = '10000';
+            alertDiv.style.boxShadow = 'var(--shadow-hard)';
+            alertDiv.style.maxWidth = '500px';
+            alertDiv.style.width = '90%';
+            alertDiv.style.textAlign = 'center';
+            alertDiv.innerHTML = `
+                <h3 style="margin-bottom: 20px; font-family: 'Montserrat', sans-serif;">${lang === 'en' ? 'Thank You!' : 'شكرًا لك!'}</h3>
+                <p style="margin-bottom: 30px;">${message}</p>
+                <button onclick="this.parentElement.remove()" style="background: white; color: var(--primary-dark); border: none; padding: 12px 30px; border-radius: 5px; font-weight: 600; cursor: pointer; transition: var(--transition-fast);">
+                    ${lang === 'en' ? 'Close' : 'إغلاق'}
+                </button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    if (entry.target.classList.contains('stat-item')) {
+                        // Animate the numbers
+                        const numberElement = entry.target.querySelector('h3');
+                        const targetNumber = parseInt(numberElement.textContent);
+                        const suffix = numberElement.textContent.replace(/[0-9]/g, '');
+                        
+                        let current = 0;
+                        const increment = targetNumber / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= targetNumber) {
+                                current = targetNumber;
+                                clearInterval(timer);
+                            }
+                            numberElement.textContent = Math.floor(current) + suffix;
+                        }, 30);
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .about-image, .about-content, .market-container > div, .contact-container > div, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Floating elements animation
+        const floatingElements = document.querySelectorAll('.floating-element');
+        floatingElements.forEach(el => {
+            let direction = 1;
+            let xPos = 0;
+            let yPos = 0;
+            
+            function floatAnimation() {
+                xPos += 0.5 * direction;
+                yPos += 0.3 * direction;
+                
+                if (xPos > 20 || xPos < -20) {
+                    direction *= -1;
+                }
+                
+                el.style.transform = `translate(${xPos}px, ${yPos}px)`;
+                requestAnimationFrame(floatAnimation);
+            }
+            
+            floatAnimation();
+        });
+        
+        // Service cards hover effect
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-20px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // Initialize with English
+        document.querySelector('.lang-btn[data-lang="en"]').click();
+        
+        // Fix for select dropdown options visibility
+        const serviceSelect = document.getElementById('service');
+        if (serviceSelect) {
+            // Ensure options have proper colors
+            Array.from(serviceSelect.options).forEach(option => {
+                option.style.backgroundColor = '#0A192F';
+                option.style.color = '#FFFFFF';
+            });
+        }
+    </script>
+</body>
+</html>
